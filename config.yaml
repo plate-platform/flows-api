@@ -1,0 +1,44 @@
+server:
+  port: 8086
+  host: "0.0.0.0"
+
+# Authentication
+auth:
+  # enabled: true
+  # provider: "authentik"
+  # # Authentik OAuth2 Configuration for plate-local (shared with shell)
+  # # Update audience with your Client ID from Authentik Provider settings
+  # jwks_url: "http://localhost:9000/application/o/plate-local/jwks/"
+  # issuer: "http://localhost:9000/application/o/plate-local/"
+  # audience: "t0RJ9rFMpcSIij8FXjz9GaRa4SujhBkzl7X5A5eY"
+  # skip_verify: false  # Set to false for production, true only for testing
+
+  enabled: true
+  provider: "authentik"
+  jwks_url: "https://authentik.konsolit.org/application/o/plate-local/jwks/"
+  issuer: "https://authentik.konsolit.org/application/o/plate-local/"
+  audience: "LL5SrnhX42gRML23o1DWpn9d09IWUIMKcPZXhtmt"
+  skip_verify: false
+  
+database:
+  supabase_url: "https://yppegjoodcblrewmpxoo.supabase.co"
+  supabase_key: "sb_secret_w-CGa6iCLEbCVU35-sx4gg_Ca9LQ4MB"
+
+# CI/CD provider configurations
+providers:
+  github_actions:
+    enabled: true
+  gitlab_ci:
+    enabled: false
+  jenkins:
+    enabled: false
+  argocd:
+    enabled: true
+    server_url: ""
+    auth_token: ""
+
+# Workflow settings
+workflows:
+  max_concurrent_runs: 10
+  default_timeout_minutes: 60
+  retention_days: 30
