@@ -1,11 +1,11 @@
-module github.com/plate/flows
+module github.com/plate-platform/flows-api
 
 go 1.23.0
 
 require (
 	github.com/danielgtaylor/huma/v2 v2.32.0
 	github.com/gin-gonic/gin v1.10.0
-	github.com/plate/plate-auth v0.0.0-00010101000000-000000000000
+	github.com/plate-platform/plate-auth-common v0.0.0-00010101000000-000000000000
 	github.com/spf13/cobra v1.8.1
 	gopkg.in/yaml.v3 v3.0.1
 )
@@ -42,4 +42,4 @@ require (
 	google.golang.org/protobuf v1.35.1 // indirect
 )
 
-replace github.com/plate/plate-auth => ../plate-auth
+replace github.com/plate-platform/plate-auth-common => ../plate-auth

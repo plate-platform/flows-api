@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/plate/flows/cmd"
+	"github.com/plate-platform/flows-api/cmd"
 )
 
 func main() {

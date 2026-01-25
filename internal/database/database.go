@@ -1,7 +1,7 @@
 package database
 
 import (
-	"github.com/plate/flows/internal/models"
+	"github.com/plate-platform/flows-api/internal/models"
 )
 
 // Database interface for flows service

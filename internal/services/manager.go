@@ -1,8 +1,8 @@
 package services
 
 import (
-	"github.com/plate/flows/internal/config"
-	"github.com/plate/flows/internal/models"
+	"github.com/plate-platform/flows-api/internal/config"
+	"github.com/plate-platform/flows-api/internal/models"
 )
 
 // Manager handles all service operations

@@ -9,9 +9,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/plate/flows/internal/api"
-	"github.com/plate/flows/internal/config"
-	"github.com/plate/flows/internal/services"
+	"github.com/plate-platform/flows-api/internal/api"
+	"github.com/plate-platform/flows-api/internal/config"
+	"github.com/plate-platform/flows-api/internal/services"
 	"github.com/spf13/cobra"
 )
 

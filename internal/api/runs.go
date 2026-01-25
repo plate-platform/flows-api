@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"github.com/danielgtaylor/huma/v2"
-	"github.com/plate/flows/internal/models"
+	"github.com/plate-platform/flows-api/internal/models"
 )
 
 // Run request/response types
