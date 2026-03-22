@@ -8,18 +8,21 @@ import (
 	"github.com/danielgtaylor/huma/v2/adapters/humagin"
 	"github.com/gin-gonic/gin"
 	"github.com/plate-platform/flows-api/internal/config"
+	"github.com/plate-platform/flows-api/internal/database"
 	"github.com/plate-platform/flows-api/internal/services"
 	"github.com/plate-platform/plate-auth-common/auth"
 	"github.com/plate-platform/plate-auth-common/permissions"
 )
 
 type Server struct {
-	config  *config.Config
-	manager *services.Manager
-	router  *gin.Engine
+	config       *config.Config
+	manager      *services.Manager
+	db           *database.GormDB
+	buildService *services.BuildService
+	router       *gin.Engine
 }
 
-func NewServer(cfg *config.Config, manager *services.Manager) *Server {
+func NewServer(cfg *config.Config, manager *services.Manager, db *database.GormDB, buildService *services.BuildService) *Server {
 	gin.SetMode(gin.ReleaseMode)
 	router := gin.New()
 	router.Use(gin.Recovery())
@@ -80,9 +83,11 @@ func NewServer(cfg *config.Config, manager *services.Manager) *Server {
 	}
 
 	s := &Server{
-		config:  cfg,
-		manager: manager,
-		router:  router,
+		config:       cfg,
+		manager:      manager,
+		db:           db,
+		buildService: buildService,
+		router:       router,
 	}
 
 	s.setupRoutes()
@@ -106,8 +111,15 @@ func (s *Server) setupRoutes() {
 	// Create Huma API
 	api := humagin.New(s.router, huma.DefaultConfig("Flows API", "1.0.0"))
 
-	// Register routes
-	s.registerPipelineRoutes(api)
+	// Register VCS and Build routes
+	RegisterVCSProviderHandlers(api, s.db)
+	RegisterRepositoryHandlers(api, s.db)
+	RegisterBuildHandlers(api, s.db, s.buildService)
+
+	// Register routes (if they exist)
+	// s.registerPipelineRoutes(api)
+	// s.registerWorkflowRoutes(api)
+	// s.registerPipelineRoutes(api)
 	s.registerWorkflowRoutes(api)
 	s.registerRunRoutes(api)
 }

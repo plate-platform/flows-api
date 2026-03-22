@@ -11,6 +11,7 @@ import (
 
 	"github.com/plate-platform/flows-api/internal/api"
 	"github.com/plate-platform/flows-api/internal/config"
+	"github.com/plate-platform/flows-api/internal/database"
 	"github.com/plate-platform/flows-api/internal/services"
 	"github.com/spf13/cobra"
 )
@@ -47,11 +48,40 @@ func runServer() {
 		cfg.Server.Port = port
 	}
 
+	// Initialize database
+	dbPath := os.Getenv("DATABASE_PATH")
+	if dbPath == "" {
+		dbPath = "flows.db"
+	}
+	
+	db, err := database.NewGormDB(dbPath)
+	if err != nil {
+		fmt.Printf("Fatal: Failed to initialize database: %v\n", err)
+		os.Exit(1)
+	}
+	fmt.Printf("Database initialized: %s\n", dbPath)
+
+	// Initialize build service
+	kpackNamespace := os.Getenv("KPACK_NAMESPACE")
+	if kpackNamespace == "" {
+		kpackNamespace = "kpack"
+	}
+	
+	githubToken := os.Getenv("GITHUB_TOKEN")
+	
+	buildService, err := services.NewBuildService(db, kpackNamespace, githubToken)
+	if err != nil {
+		fmt.Printf("Warning: Failed to initialize build service: %v\n", err)
+		fmt.Println("Builds will not be available")
+	} else {
+		fmt.Printf("Build service initialized (kpack namespace: %s)\n", kpackNamespace)
+	}
+
 	// Initialize services
 	serviceManager := services.NewManager(cfg)
 
 	// Create and configure server
-	server := api.NewServer(cfg, serviceManager)
+	server := api.NewServer(cfg, serviceManager, db, buildService)
 
 	// Create HTTP server
 	addr := fmt.Sprintf(":%d", cfg.Server.Port)
