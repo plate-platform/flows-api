@@ -20,6 +20,7 @@ type Server struct {
 	db           *database.GormDB
 	buildService *services.BuildService
 	router       *gin.Engine
+	api          huma.API
 }
 
 func NewServer(cfg *config.Config, manager *services.Manager, db *database.GormDB, buildService *services.BuildService) *Server {
@@ -109,19 +110,28 @@ func (s *Server) setupRoutes() {
 	s.router.GET("/api/v1/permissions/can", permissions.CanHandler())
 
 	// Create Huma API
-	api := humagin.New(s.router, huma.DefaultConfig("Flows API", "1.0.0"))
+	s.api = humagin.New(s.router, huma.DefaultConfig("Flows API", "1.0.0"))
+
+	huma.Register(s.api, huma.Operation{
+		OperationID: "get-features",
+		Method:      "GET",
+		Path:        "/api/v1/features",
+		Summary:     "Get Features",
+		Description: "Returns feature flags and tier information for this service",
+		Tags:        []string{"Features"},
+	}, s.HumaGetFeatures)
 
 	// Register VCS and Build routes
-	RegisterVCSProviderHandlers(api, s.db)
-	RegisterRepositoryHandlers(api, s.db)
-	RegisterBuildHandlers(api, s.db, s.buildService)
+	RegisterVCSProviderHandlers(s.api, s.db)
+	RegisterRepositoryHandlers(s.api, s.db)
+	RegisterBuildHandlers(s.api, s.db, s.buildService)
 
 	// Register routes (if they exist)
-	// s.registerPipelineRoutes(api)
-	// s.registerWorkflowRoutes(api)
-	// s.registerPipelineRoutes(api)
-	s.registerWorkflowRoutes(api)
-	s.registerRunRoutes(api)
+	// s.registerPipelineRoutes(s.api)
+	// s.registerWorkflowRoutes(s.api)
+	// s.registerPipelineRoutes(s.api)
+	s.registerWorkflowRoutes(s.api)
+	s.registerRunRoutes(s.api)
 }
 
 func corsMiddleware() gin.HandlerFunc {
