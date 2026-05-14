@@ -1,0 +1,5 @@
+# compiled binaries
+flows
+flows-service
+*.test
+
