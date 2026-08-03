@@ -26,16 +26,16 @@ var serveCmd = &cobra.Command{
 	Short: "Start the Flows API server",
 	Long:  `Start the Flows API server for CI/CD pipeline management and workflow orchestration.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		runServer()
+		runServer(cmd)
 	},
 }
 
 func init() {
 	serveCmd.Flags().StringVarP(&configFile, "config", "c", "config.yaml", "Config file path")
-	serveCmd.Flags().IntVarP(&port, "port", "p", 8086, "Server port")
+	serveCmd.Flags().IntVarP(&port, "port", "p", 0, "Server port (overrides config.yaml)")
 }
 
-func runServer() {
+func runServer(cmd *cobra.Command) {
 	// Load configuration
 	cfg, err := config.LoadConfig(configFile)
 	if err != nil {
@@ -44,7 +44,7 @@ func runServer() {
 	}
 
 	// Override port from flag if provided
-	if port != 8086 {
+	if cmd.Flags().Changed("port") {
 		cfg.Server.Port = port
 	}
 
