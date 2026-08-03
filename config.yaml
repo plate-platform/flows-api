@@ -22,7 +22,7 @@ auth:
   
 database:
   supabase_url: "https://yppegjoodcblrewmpxoo.supabase.co"
-  supabase_key: "sb_secret_w-CGa6iCLEbCVU35-sx4gg_Ca9LQ4MB"
+  supabase_key: ""  # set via SUPABASE_KEY env var
 
 # CI/CD provider configurations
 providers:

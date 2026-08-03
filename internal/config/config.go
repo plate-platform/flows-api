@@ -87,6 +87,12 @@ func LoadConfig(path string) (*Config, error) {
 	if skipVerify := os.Getenv("AUTH_SKIP_VERIFY"); skipVerify != "" {
 		cfg.Auth.SkipVerify = skipVerify == "true" || skipVerify == "TRUE" || skipVerify == "1"
 	}
+	if supabaseURL := os.Getenv("SUPABASE_URL"); supabaseURL != "" {
+		cfg.Database.SupabaseURL = supabaseURL
+	}
+	if supabaseKey := os.Getenv("SUPABASE_KEY"); supabaseKey != "" {
+		cfg.Database.SupabaseKey = supabaseKey
+	}
 
 	return &cfg, nil
 }
