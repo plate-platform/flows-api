@@ -2,8 +2,8 @@ FROM golang:1.25-alpine AS builder
 
 WORKDIR /app
 
-# Install dependencies
-RUN apk add --no-cache git
+# gcc/musl-dev: go-sqlite3 requires cgo
+RUN apk add --no-cache git gcc musl-dev
 
 # Copy plate-auth module first
 COPY plate-auth/ ./plate-auth/
@@ -17,7 +17,7 @@ RUN go mod download
 COPY flows/ .
 
 # Build the binary
-RUN CGO_ENABLED=0 GOOS=linux go build -o flows .
+RUN CGO_ENABLED=1 GOOS=linux go build -o flows .
 
 # Final stage
 FROM alpine:3.19
